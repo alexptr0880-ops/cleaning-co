@@ -1,6 +1,8 @@
 AGENTS.md
 CLAUDE.md
 CODEX.md
+# Vercel переписывает vercel.json своим форматом — проверка на нём краснела бы.
+vercel.json
 check-status.json
 node_modules
 .next

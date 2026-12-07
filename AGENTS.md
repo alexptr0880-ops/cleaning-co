@@ -76,10 +76,10 @@ Spec-Driven Company (SDC) одной строкой: истина живёт в 
 
 Из чего сделан проект и две команды, которые нужны каждому агенту. Заполняется при установке, меняется заменой, когда меняется стек. Кода ещё нет? Напиши «none yet» во всех трёх строках; не выдумывай проверку для проекта, в котором нечего проверять.
 
-- Сделан из: TypeScript · Next.js 16 (App Router, Tailwind CSS, ESLint, Prettier, Vitest) · Convex (база данных и серверные функции) · GitHub (репозиторий и проверка на pull request) · Vercel (хостинг)
+- Сделан из: TypeScript · Next.js 16 (App Router, Tailwind CSS, ESLint, Prettier, Vitest) · Convex (база данных и серверные функции) · GitHub (репозиторий и проверка на pull request) · Netlify (хостинг)
 - Проверка: `pnpm check` — форматтер, линтер, типы и тесты, результат пишется в `check-status.json`
 - Запуск: `pnpm dev` → http://localhost:3000
-- Деплой: push в main → Vercel
+- Деплой: push в main → Netlify
 
 ## Проверка
 

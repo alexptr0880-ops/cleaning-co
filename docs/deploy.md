@@ -19,14 +19,14 @@
 
 - Проект Vercel привязан к репозиторию: push в `main` запускает деплой, ветка pull request — превью.
 - Команда сборки зависит от `VERCEL_ENV` (`vercel.json`):
-  - **production** — `pnpm check && npx convex deploy --cmd 'pnpm build'`: проверка сначала пишет результат для `/admin`, потом Convex публикует production-деплой и задаёт адрес базы для сборки;
+  - **production** — `pnpm check && npx convex deploy --cmd 'pnpm build' --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL`: проверка сначала пишет результат для `/admin`, потом Convex публикует production-деплой и задаёт адрес базы для сборки;
   - **preview** — `pnpm build`: приложение работает без Convex, потому что переменной базы на превью нет.
 - Адрес продакшена пишется в переменную репозитория `PROD_URL` (`gh variable set PROD_URL`), её же читает `prod-alive`.
 
 ## Convex
 
 - Dev-деплой создаёт `npx convex dev` локально, production-деплой — `npx convex deploy` из `main/`.
-- `npx convex deploy --cmd 'pnpm build'` во время сборки пишет `CONVEX_DEPLOYMENT` и `NEXT_PUBLIC_CONVEX_URL` в окружение сборки.
+- `npx convex deploy --cmd 'pnpm build' --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL` во время сборки задаёт `NEXT_PUBLIC_CONVEX_URL` в окружении сборки — адрес продакшен-базы приходит в сборку сам, руками переменную не заводят.
 - Панель: `npx convex dashboard --prod --no-open`.
 
 ## Где живут ключи

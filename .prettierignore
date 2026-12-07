@@ -1,0 +1,9 @@
+AGENTS.md
+CLAUDE.md
+CODEX.md
+check-status.json
+node_modules
+.next
+out
+coverage
+pnpm-lock.yaml

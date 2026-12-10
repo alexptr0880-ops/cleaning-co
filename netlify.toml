@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Команда сборки по умолчанию — для превью (deploy-preview, branch-deploy):
+# приложение собирается без Convex, переменной базы на превью нет.
+[build]
+  command = "pnpm build"
+
+# Production: сначала проверка пишет результат для /admin, потом Convex
+# публикует production-деплой и задаёт адрес базы для сборки.
+[context.production]
+  command = "pnpm check && npx convex deploy --cmd 'pnpm build' --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL"

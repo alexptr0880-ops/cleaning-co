@@ -119,8 +119,8 @@ export default function AdminBody({
   const readme = readDoc("README.md");
   const journal = readDoc("journal.md");
   const status = checkStatus();
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA ?? "local";
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "local";
+  const commit = process.env.COMMIT_REF ?? "local";
+  const production = process.env.URL ?? "local";
   const decisions = decisionsOf(journal);
 
   return (

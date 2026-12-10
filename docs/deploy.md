@@ -35,7 +35,7 @@
 | Ключ                                          | Где живёт                                                                         | Кто кладёт                                         |
 | --------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `ADMIN_PASSWORD`                              | `.env.local` локально; секретная переменная Netlify (production и deploy-preview) | человек, `openssl rand -hex 16`                    |
-| `CONVEX_DEPLOY_KEY`                           | переменная окружения Netlify, site env                                            | человек, из панели Convex (Settings → Deploy Keys) |
+| `CONVEX_DEPLOY_KEY`                           | секретная переменная Netlify (только production)                                  | человек, из панели Convex (Settings → Deploy Keys) |
 | `CONVEX_DEPLOYMENT`, `NEXT_PUBLIC_CONVEX_URL` | `.env.local` локально; окружение сборки на Netlify                                | Convex CLI, руками не трогать                      |
 
 `.env.local` никогда не коммитится. Секрет не проходит через чат: агент проверяет переменную по имени и не просит и не печатает значение.
